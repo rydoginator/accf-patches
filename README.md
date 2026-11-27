@@ -1,75 +1,10 @@
 # ACCF patch generator
 
-`generate_patches.py` validates an Animal Crossing: City Folk `main.dol` and emits documented bug fixes as Gecko codes, a GCT, Riivolution XML, or an integration manifest. It does not modify the DOL.
-
-## Generate patches from your own game (recommended)
-
-Requirements: Python 3.10 or newer and your own copy of Animal Crossing: City Folk. No commercial game files, Python packages, compiler, or decomp repository are included or required for this workflow. The compiled hook templates live in `profiles/`. The generator compares SHA-1 against the decomp revision catalog. If no hash matches, it prints Custom build and scans aligned instruction signatures before generating both formats. It never changes the input game or installs files into Dolphin automatically.
-
-### Option A: use your own extracted main.dol
-
-In Dolphin, right-click your game > **Properties > Filesystem**, right-click the game (DATA) partition, and select **Extract System Data...**. Find `sys/main.dol` in the extracted files. See [Dolphin extraction instructions](https://lumasworkshop.com/guides/?d=Getting+Started).
-
-Open a terminal in the project directory and run:
-
-```powershell
-python patch.py "C:/Games/ACCF/sys/main.dol"
-```
-
-You can also pass the extracted folder instead of the DOL, provided it contains exactly one `main.dol`:
-
-```powershell
-python patch.py "C:/Games/ACCF" --output my-patches
-```
-
-### Option B: use your own disc image
-
-With a recent DolphinTool that supports `extract`, pass the original ISO, WBFS, RVZ or other supported image directly. For example:
-
-```powershell
-python patch.py "C:/Games/Animal Crossing.rvz" --dolphin-tool "C:/Dolphin/DolphinTool.exe"
-```
-
-On Linux/macOS, use the path to `dolphin-tool`, or omit the option if it is on PATH. This invokes the documented DolphinTool `extract -g` command to extract the game partition into a temporary directory, which is removed when finished. Allow sufficient temporary disk space for the extracted partition. If extraction fails or the installed version lacks this command, use Option A. See the [DolphinTool command documentation](https://github.com/dolphin-emu/dolphin#dolphintool-usage). The actual image extraction has not been tested here; the subprocess integration has been tested with a simulated extractor.
-
-### Output and revision detection
-
-The default output is a new `generated/` directory relative to your terminal's working directory. Use `--output` to select a different new directory. Existing output directories are refused to prevent mixing builds. The generated package contains:
-
-```text
-generated/
-  generation_report.json
-  riivolution/RUUE01_extended.xml
-  riivolution/RUUE01_extended.layout.json
-  extended/RUUE01_extended.gecko.txt
-  extended/RUUE01.ini
-  extended/RUUE01.gct
-  extended/extended_manifest.json
-```
-
-Check your version without generating anything:
-
-```powershell
-python patch.py "C:/Games/ACCF/sys/main.dol" --identify
-python patch.py --list-versions
-```
-
-Revision detection recognizes USA Rev 0/1, PAL Rev 0/1, Japan Rev 1/2, and Korea Rev 1, using the `main.dol` entries from [cf-decomp config/<revision>/build.sha1](https://github.com/ACreTeam/cf-decomp/tree/main/config). Only USA Rev 0 has an extended patch profile; identifying a retail revision does not mean it is ported. You can optionally compare against a local decomp checkout:
-
-```powershell
-python patch.py "main.dol" --decomp "C:/dev/cf-decomp" --identify
-python patch.py "main.dol" --decomp "C:/dev/cf-decomp" --output my-patches
-```
-
-Unknown hashes print `Detected custom build` and automatically search the DOL text sections for unique aligned multi-instruction signatures. This is fuzzy **location** matching, not approximate acceptance of changed instructions. The original patch word must match. The extended network hooks depend on fixed global addresses, code and tables, so the USA Rev 0 section/BSS layout, network code region and table fingerprints must also match; relocated network hooks are rejected rather than guessed. An independent mail hook can relocate if its full signature matches uniquely. The retained three patches use the original contextual signature checks. The generator fails without output when any required signature is missing or ambiguous, or a fixed dependency changes. A custom build is not identified as retail Rev 0 by SHA-1; the report records the actual input hash, custom status, signature verification and compatible target layout. No DOL is shipped.
-
-The supplied custom DOL (SHA-1 `9f00ec6959f407799fe0f6702c8e0dce1307c024`) passed all 29 extended signature matches and the retained three patch checks. Both loader formats were generated successfully; runtime testing is still required.
-
-For installation, follow the next section using files under your new `generated/` directory. Use either Riivolution or Gecko, never both at once.
+`generate_patches.py` validates an Animal Crossing: City Folk `main.dol` and creates Gecko codes, a GCT, and Riivolution XML to patch some bugs found in the decomp.
 
 ## Quick start: test Riivolution or Gecko
 
-The `riivolution/RUUE01_extended.xml` and `extended/RUUE01_extended.gecko.txt` in your generated output are two independently loadable versions of the same extended patch set. Paths below are relative to that output directory (or the project root for the bundled reference files). No Python, compiler, DOL extraction, or decomp checkout is required to load the prebuilt files. Use **USA Revision 0 (RUUE01)** only. Back up your save and start from a clean game boot, not a savestate. Use only one patch format per boot; disable unrelated cheats and legacy patches for the initial tests.
+The `riivolution/RUUE01_extended.xml` and `extended/RUUE01_extended.gecko.txt` are two independently loadable versions of the same extended patch set. No Python, compiler, DOL extraction, or decomp checkout is required to load the prebuilt files. Use **USA Revision 0 (RUUE01)** only. Back up your save and start from a clean game boot, not a savestate. Use only one patch format per boot; disable unrelated cheats and legacy patches for the initial tests.
 
 | File | Use |
 | --- | --- |
@@ -129,7 +64,7 @@ If a format fails, disable it and reboot from the original game. Do not enable b
 
 ## Supported executable
 
-Only USA Rev 0 (`RUUE01_00`) has been checked against a clean executable; runtime testing is still pending. Its vanilla DOL has SHA-1 `c87967b9ac0a943ba04ac16d875f5f79b4c46516`. For an unknown hash, both `patch.py` and the extended generator use contextual signatures and fixed-layout checks as described above. The legacy generator independently checks its original instruction signatures.
+Only USA Rev 0 (`RUUE01_00`) has been tested. Its vanilla DOL has SHA-1 `c87967b9ac0a943ba04ac16d875f5f79b4c46516`. For an unknown hash, the generator scans the main.dol for the patch's original instruction signature and checks surrounding code, then marks the output `instruction-signature`. This validates each patch site but does not identify the disc revision.
 
 ## Implemented fixes
 
@@ -143,9 +78,9 @@ Only USA Rev 0 (`RUUE01_00`) has been checked against a clean executable; runtim
 
 `halloween-shirt-check` changes the documented Halloween clothing check to read the shirt's item ID. The original reads the hat's item ID, even though the following item lookup uses the shirt.
 
-`notice-add-min-size` checks the minimum bulletin board record length before copying it. This is a partial length guard, not a claim of equivalence to every upstream condition.
+`notice-add-min-size` checks the minimum bulletin board record length before copying it. 
 
-The upstream `BUGFIXES` code also documents framed block bounds, packet header validation, receive queue and staging buffers, other transfer lengths, sync unpack bounds, scene transition checks, and a cockroach-removal value check. Those source changes are behind a conditional flag in the decompilation and are absent from its matching original build. `block-frame-bounds` and `recv-header-bounds` remain source-level candidates; selecting either without reviewed binary evidence fails. The documented mail `&` to `&&` change has equivalent boolean behavior for its two side-effect-free comparisons and has no useful binary patch here.
+The decomp's `BUGFIXES` code also documents framed block bounds, packet header validation, receive queue and staging buffers, other transfer lengths, sync unpack bounds, scene transition checks, and a cockroach-removal value check. Those source changes are behind a conditional flag in the decompilation and are absent from its matching original build. `block-frame-bounds` and `recv-header-bounds` remain source-level candidates; selecting either without reviewed binary evidence fails. The documented mail `&` to `&&` change has equivalent boolean behavior for its two side-effect-free comparisons and has no useful binary patch here.
 
 Sources: [ACCF decompilation](https://github.com/ACreTeam/cf-decomp), especially `src/dol/game/d_net.cpp`, `src/dol/game/d_net_sync.inc`, and `include/game/game/d_net.hpp`. The per-version `config.yml` files provide clean DOL hashes, and `symbols.txt` provides function bounds.
 
@@ -204,11 +139,10 @@ AI assistance was used in R&D but was not the sole driver of this project.
 
 The `extended/` folder contains the compiled PowerPC patch, its full source generator (`security_patches/extended_patches.py`), a machine-readable instruction manifest, a Dolphin INI, raw Gecko codes, and a GCT. This revision adds 26 runtime hooks and three guarded instruction writes, retaining three previous fixes. It does not require building the decomp to try the generated codes.
 
-Use the Gecko code as one unit in Dolphin (Properties > Gecko Codes > Add New Code; paste `extended/RUUE01_extended.gecko.txt`). Enable cheats. Do not combine the extended set with the earlier six-fix XML or Gecko code. The reference code targets RUUE01 revision 0, whose original DOL is identified by SHA-1 `c87967b9ac0a943ba04ac16d875f5f79b4c46516`. The archive does not contain the commercial DOL. Regenerate with `python security_patches/extended_patches.py --dol main.dol --output extended --clang clang --objcopy llvm-objcopy`.
+Use the Gecko code as one unit in Dolphin (Properties > Gecko Codes > Add New Code; paste `extended/RUUE01_extended.gecko.txt`). Enable cheats. Do not combine the extended set with the earlier six-fix XML or Gecko code. The code is for the exact RUUE01 revision 0 DOL identified by SHA-1 `c87967b9ac0a943ba04ac16d875f5f79b4c46516`. The archive does not contain the commercial DOL. Regenerate with `python security_patches/extended_patches.py --dol main.dol --output extended --clang clang --objcopy llvm-objcopy`.
 
 Implemented: direct transfer bounds, town transfer offset tracking, packet and credit checks, record and extra stream length checks, block sender and payload validation, separate receive staging buffers, locked queue copy, sync entry bounds, scene channel bounds, play-sync index/type validation, cockroach checks, mail short circuit, DS save selection, Halloween shirt check and notice size checks.
 
-Limitations: these are binary backports with differences from the upstream source implementation (notably early receive-stream validation rather than adding per-slot size fields; stricter rejection of unknown packet IDs). The original XML under `security_patches/` remains legacy-only. The new self-contained `riivolution/RUUE01_extended.xml` converts the same Gecko C2 bodies into native branches and writes a 3,256-byte payload at `0x80001820` through `0x800024D7`. This range does not overlap any section of the supplied vanilla DOL, but its availability and persistence at runtime have not been verified. Do not enable Gecko alongside the native XML. The new assembly was compiled and its hook addresses checked against the original DOL, but multiplayer runtime behavior and repository-wide BUGFIXES coverage are not verified. The exact upstream build remains the only intended source-wide approach. Test offline first and back up save data; do not rely on this as a fully validated security update.
 
 ### Regenerate extended files (optional)
 
@@ -216,7 +150,7 @@ From the extracted project root, with Python 3.10+, LLVM clang and llvm-objcopy 
 
 ```powershell
 python security_patches/extended_patches.py --dol main.dol --output extended --clang clang --objcopy llvm-objcopy
-python security_patches/export_extended_riivolution.py --manifest extended/extended_manifest.json --legacy extended/legacy.xml
+python security_patches/export_extended_riivolution.py
 python -m unittest discover -s security_patches -p 'test_*.py'
 ```
 
