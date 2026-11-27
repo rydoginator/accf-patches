@@ -1,0 +1,67 @@
+{
+  "profiles": [
+    {
+      "id": "RUUE01_00",
+      "game_id": "RUUE01",
+      "revision": 0,
+      "sha1": "c87967b9ac0a943ba04ac16d875f5f79b4c46516",
+      "label": "USA Rev 0",
+      "manifest": "RUUE01_00.json",
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUE01_00/build.sha1"
+    },
+    {
+      "id": "RUUE01_01",
+      "game_id": "RUUE01",
+      "revision": 1,
+      "sha1": "a1ce84f78986b18c7b63c4c58b61841117f8c087",
+      "label": "USA Rev 1",
+      "manifest": null,
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUE01_01/build.sha1"
+    },
+    {
+      "id": "RUUP01_00",
+      "game_id": "RUUP01",
+      "revision": 0,
+      "sha1": "613391116da82577ffa16e8994241ca6b2e3bc83",
+      "label": "PAL Rev 0",
+      "manifest": null,
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUP01_00/build.sha1"
+    },
+    {
+      "id": "RUUP01_01",
+      "game_id": "RUUP01",
+      "revision": 1,
+      "sha1": "ea332f76b84bf46e4e0d78786d7cd02bcfb95d11",
+      "label": "PAL Rev 1",
+      "manifest": null,
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUP01_01/build.sha1"
+    },
+    {
+      "id": "RUUJ01_01",
+      "game_id": "RUUJ01",
+      "revision": 1,
+      "sha1": "d8c68954e6e4f1af8d94b60e05abaf647d6e4923",
+      "label": "Japan Rev 1",
+      "manifest": null,
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUJ01_01/build.sha1"
+    },
+    {
+      "id": "RUUJ01_02",
+      "game_id": "RUUJ01",
+      "revision": 2,
+      "sha1": "992c2be051507b787a82938cb8ee16924ba1f775",
+      "label": "Japan Rev 2",
+      "manifest": null,
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUJ01_02/build.sha1"
+    },
+    {
+      "id": "RUUK01_01",
+      "game_id": "RUUK01",
+      "revision": 1,
+      "sha1": "5f1fcabfeb2212704173ef547883bd54a251905d",
+      "label": "Korea Rev 1",
+      "manifest": null,
+      "hash_source": "https://github.com/ACreTeam/cf-decomp/blob/main/config/RUUK01_01/build.sha1"
+    }
+  ]
+}

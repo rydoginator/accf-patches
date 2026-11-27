@@ -1,0 +1,163 @@
+{
+  "base": "0x80001820",
+  "end_exclusive": "0x800024D8",
+  "payload_bytes": 3256,
+  "hooks": [
+    {
+      "id": "direct-item-mask",
+      "address": "0x800DE51C",
+      "cave": "0x80001820",
+      "size": 24
+    },
+    {
+      "id": "sync-buffer",
+      "address": "0x800DF388",
+      "cave": "0x80001838",
+      "size": 32
+    },
+    {
+      "id": "direct-player-reply",
+      "address": "0x800DE7AC",
+      "cave": "0x80001858",
+      "size": 72
+    },
+    {
+      "id": "direct-items",
+      "address": "0x800DE894",
+      "cave": "0x800018A0",
+      "size": 64
+    },
+    {
+      "id": "direct-player",
+      "address": "0x800DE34C",
+      "cave": "0x800018E0",
+      "size": 168
+    },
+    {
+      "id": "cockroach-remove",
+      "address": "0x800E19E0",
+      "cave": "0x80001988",
+      "size": 56
+    },
+    {
+      "id": "town-counter-reset",
+      "address": "0x800D7F84",
+      "cave": "0x800019C0",
+      "size": 24
+    },
+    {
+      "id": "direct-town",
+      "address": "0x800DE564",
+      "cave": "0x800019D8",
+      "size": 192
+    },
+    {
+      "id": "receive-header",
+      "address": "0x800D4260",
+      "cave": "0x80001A98",
+      "size": 800
+    },
+    {
+      "id": "staging-base",
+      "address": "0x800DC69C",
+      "cave": "0x80001DB8",
+      "size": 16
+    },
+    {
+      "id": "staging-heap-size",
+      "address": "0x800DCBA0",
+      "cave": "0x80001DC8",
+      "size": 16
+    },
+    {
+      "id": "queue-copy",
+      "address": "0x800D5920",
+      "cave": "0x80001DD8",
+      "size": 152
+    },
+    {
+      "id": "mail-valid-short-circuit",
+      "address": "0x80117938",
+      "cave": "0x80001E70",
+      "size": 48
+    },
+    {
+      "id": "block-framing",
+      "address": "0x800D3BF8",
+      "cave": "0x80001EA0",
+      "size": 464
+    },
+    {
+      "id": "sync-unpack",
+      "address": "0x800DBF34",
+      "cave": "0x80002070",
+      "size": 112
+    },
+    {
+      "id": "scene-close",
+      "address": "0x800D9BAC",
+      "cave": "0x800020E0",
+      "size": 176
+    },
+    {
+      "id": "scene-open",
+      "address": "0x800D9E74",
+      "cave": "0x80002190",
+      "size": 216
+    },
+    {
+      "id": "scene-leave",
+      "address": "0x800DA0F8",
+      "cave": "0x80002268",
+      "size": 136
+    },
+    {
+      "id": "scene-enter",
+      "address": "0x800DA394",
+      "cave": "0x800022F0",
+      "size": 136
+    },
+    {
+      "id": "scene-handover",
+      "address": "0x800DA650",
+      "cave": "0x80002378",
+      "size": 152
+    },
+    {
+      "id": "block-payload-11",
+      "address": "0x800DEEB0",
+      "cave": "0x80002410",
+      "size": 32
+    },
+    {
+      "id": "block-payload-13",
+      "address": "0x800DEFC4",
+      "cave": "0x80002430",
+      "size": 32
+    },
+    {
+      "id": "block-payload-16",
+      "address": "0x800DF084",
+      "cave": "0x80002450",
+      "size": 32
+    },
+    {
+      "id": "block-payload-18",
+      "address": "0x800DF12C",
+      "cave": "0x80002470",
+      "size": 32
+    },
+    {
+      "id": "block-payload-1b",
+      "address": "0x800DF210",
+      "cave": "0x80002490",
+      "size": 32
+    },
+    {
+      "id": "block-payload-1e",
+      "address": "0x800DF310",
+      "cave": "0x800024B0",
+      "size": 40
+    }
+  ]
+}

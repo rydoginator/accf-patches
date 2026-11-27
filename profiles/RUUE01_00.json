@@ -1,0 +1,210 @@
+{
+  "dol_sha1": "c87967b9ac0a943ba04ac16d875f5f79b4c46516",
+  "hooks": [
+    {
+      "id": "staging-allocation-hi",
+      "address": "0x800D5648",
+      "original": "3C800004",
+      "replacement": "3C800008"
+    },
+    {
+      "id": "staging-allocation-lo",
+      "address": "0x800D564C",
+      "original": "38843806",
+      "replacement": "3884700C"
+    },
+    {
+      "id": "keep-staging-registered",
+      "address": "0x800D43B4",
+      "original": "48010F21",
+      "replacement": "60000000"
+    },
+    {
+      "id": "direct-item-mask",
+      "address": "0x800DE51C",
+      "original": "9421FFF0",
+      "body": "280400004D820020280500204C8200209421FFF000000000",
+      "assembly": "cmplwi 4,0\nbeqlr\ncmplwi 5,32\nbnelr"
+    },
+    {
+      "id": "sync-buffer",
+      "address": "0x800DF388",
+      "original": "9421FFE0",
+      "body": "280400004D820020280500024D800020280530744D8100209421FFE000000000",
+      "assembly": "cmplwi 4,0\nbeqlr\ncmplwi 5,2\nbltlr\ncmplwi 5,0x3074\nbgtlr"
+    },
+    {
+      "id": "direct-player-reply",
+      "address": "0x800DE7AC",
+      "original": "9421FFE0",
+      "body": "280300034D810020280400004D820020280586C94D8000203D040001890886C8280800014D8100201D080054390806C9610880007C0540404C8200209421FFE06000000000000000",
+      "assembly": "cmplwi 3,3\nbgtlr\ncmplwi 4,0\nbeqlr\ncmplwi 5,0x86c9\nbltlr\naddis 8,4,1\nlbz 8,-0x7938(8)\ncmplwi 8,1\nbgtlr\nmulli 8,8,0x54\naddi 8,8,0x6c9\nori 8,8,0x8000\ncmplw 5,8\nbnelr"
+    },
+    {
+      "id": "direct-items",
+      "address": "0x800DE894",
+      "original": "9421FFE0",
+      "body": "280400004D820020280500014D8000203905FFFF71091FFF4C82002055089B7E2808000B4D81002089040000280800014D8100209421FFE06000000000000000",
+      "assembly": "cmplwi 4,0\nbeqlr\ncmplwi 5,1\nbltlr\naddi 8,5,-1\nandi. 9,8,0x1fff\nbnelr\nsrwi 8,8,13\ncmplwi 8,11\nbgtlr\nlbz 8,0(4)\ncmplwi 8,1\nbgtlr"
+    },
+    {
+      "id": "direct-player",
+      "address": "0x800DE34C",
+      "original": "9421FFD0",
+      "body": "280300034D810020280400004D820020280586EC4D8000203D040001390886E98928FFFF280900024D8100205529682439400000614A86E97D4A28507C0950404D8100207D495050280A00034D8000207D084A1489280000280900014D8100201D293040394AFFFF280A00024D800020396AFFFE7C0958404D8100207D4950507D084A1489280001280900014D8100201D290054392900027C0950404C8200209421FFD000000000",
+      "assembly": "cmplwi 3,3\nbgtlr\ncmplwi 4,0\nbeqlr\ncmplwi 5,0x86ec\nbltlr\naddis 8,4,1\naddi 8,8,-0x7917\nlbz 9,-1(8)\ncmplwi 9,2\nbgtlr\nslwi 9,9,13\nli 10,0\nori 10,10,0x86e9\nsubf 10,10,5\ncmplw 9,10\nbgtlr\nsubf 10,9,10\ncmplwi 10,3\nbltlr\nadd 8,8,9\nlbz 9,0(8)\ncmplwi 9,1\nbgtlr\nmulli 9,9,0x3040\naddi 10,10,-1\ncmplwi 10,2\nbltlr\naddi 11,10,-2\ncmplw 9,11\nbgtlr\nsubf 10,9,10\nadd 8,8,9\nlbz 9,1(8)\ncmplwi 9,1\nbgtlr\nmulli 9,9,0x54\naddi 9,9,2\ncmplw 9,10\nbnelr"
+    },
+    {
+      "id": "cockroach-remove",
+      "address": "0x800E19E0",
+      "original": "9421FFE0",
+      "body": "280400004D820020280500014C8200208904000071090030280900304D8200207109000F280900034C8000209421FFE06000000000000000",
+      "assembly": "cmplwi 4,0\nbeqlr\ncmplwi 5,1\nbnelr\nlbz 8,0(4)\nandi. 9,8,0x30\ncmplwi 9,0x30\nbeqlr\nandi. 9,8,0xf\ncmplwi 9,3\nbgelr"
+    },
+    {
+      "id": "town-counter-reset",
+      "address": "0x800D7F84",
+      "original": "38800000",
+      "body": "388000009883043DB083043E388000006000000000000000",
+      "assembly": "li 4,0\nstb 4,0x43d(3)\nsth 4,0x43e(3)"
+    },
+    {
+      "id": "direct-town",
+      "address": "0x800DE564",
+      "original": "9421FFC0",
+      "body": "280300004C820020280400004D820020280500054D8000203D00805B6108216089280000280900004D82002089240000894400015529C00E554A801E7D29537889440002554A402E7D295378894400037D29537889480525A1680526554A801E7D4A5B787C0950404C8200203945FFFC2809000040820010280A16354C8100204800000C280916354D8000203D600007616B4C157C0958404C8000207D6958507C0A58404D8100207D495214554B843E99680525B14805269421FFC000000000",
+      "assembly": "cmplwi 3,0\nbnelr\ncmplwi 4,0\nbeqlr\ncmplwi 5,5\nbltlr\nlis 8,0x805b\nori 8,8,0x2160\nlbz 9,0(8)\ncmplwi 9,0\nbeqlr\n# Header is byte-assembled, since network data need not be word aligned.\nlbz 9,0(4)\nlbz 10,1(4)\nslwi 9,9,24\nslwi 10,10,16\nor 9,9,10\nlbz 10,2(4)\nslwi 10,10,8\nor 9,9,10\nlbz 10,3(4)\nor 9,9,10\nlbz 10,0x525(8)\nlhz 11,0x526(8)\nslwi 10,10,16\nor 10,10,11\ncmplw 9,10\nbnelr\naddi 10,5,-4\ncmplwi 9,0\nbne 1f\ncmplwi 10,0x1635\nblelr\nb 2f\n1:\ncmplwi 9,0x1635\nbltlr\n2:\nlis 11,7\nori 11,11,0x4c15\ncmplw 9,11\nbgelr\nsubf 11,9,11\ncmplw 10,11\nbgtlr\nadd 10,9,10\nsrwi 11,10,16\nstb 11,0x525(8)\nsth 10,0x526(8)"
+    },
+    {
+      "id": "receive-header",
+      "address": "0x800D4260",
+      "original": "9421FFE0",
+      "body": "280300034D810020280400004D820020280500024D8000203D000001610868027C0540404D8100208904000071090010418200207109000F2809000D4D81002040820018280500024C8200204800000C280500064D8000203D20805B612921C17D2918AE5508D97E710800037C0848404D8100208904000071080010408202983D00805B6108217489280014280900004D8200207D281A148949001D280A00004C8200205469103A7D284A1481290004280900004D82002088E400028904000354E7402E7CE743788944000489040005554A402E7D4A43787D0752143925FFFA7C0848404C82002038C400063D808047618C4620280700004182003489060000280800BA4C8000205508103A7D0C402E38E7FFFF7C0838404D8100207CE8385038C600017CC642144BFFFFCC7D4753787C0802A64800010D000000000000000100010001000000000001000000000001000800000000000400000000000000000000000000000000000000000000000000000000000200020000000000000000000100030003000E000A001200040004000000010390019A0001000100010003000000000000000400020004000400040002000400040001000400040008020002000000002800000000000000000000000400000002000000020001000000000000000300020002000100050005000300030003000200000000000000180000000100010001001000000003000400020004000A00010004000300010003000300030003000300010001000400030003000200020002000300030002000300007D8802A67C0803A628070000418200C8280700064D80002089460000280A00834C800020892600055529D1BE7C0918404C82002089060001892600025529402E7D084B7889260003712900C05529502A7D084B7838E7FFFA7C0838404D810020554B083C7D2C5A2E7C0848404D800020280A004140820024892600067129000F280900084C800020892600085529E13E280900044D810020280A005840820028280800014C82002089260006712B0030280B00304D8200207129000F280900034C8000207CE8385038C600067CC642144BFFFF389421FFE06000000000000000",
+      "assembly": "cmplwi 3,3\nbgtlr\ncmplwi 4,0\nbeqlr\ncmplwi 5,2\nbltlr\nlis 8,1\nori 8,8,0x6802\ncmplw 5,8\nbgtlr\nlbz 8,0(4)\nandi. 9,8,0x10\nbeq 1f\nandi. 9,8,0xf\ncmplwi 9,13\nbgtlr\nbne 2f\ncmplwi 5,2\nbnelr\nb 2f\n1:\ncmplwi 5,6\nbltlr\n2:\n# mPending is the byte array at g_dNet + 0x61.\nlis 9,0x805b\nori 9,9,0x21c1\nlbzx 9,9,3\nsrwi 8,8,5\nandi. 8,8,3\ncmplw 8,9\nbgtlr\n# Direct packets never enter the receive queue.\nlbz 8,0(4)\nandi. 8,8,0x10\nbne .Lreceived\n# Setup, queue occupancy, and destination pointer.\nlis 8,0x805b\nori 8,8,0x2174\nlbz 9,0x14(8)\ncmplwi 9,0\nbeqlr\nadd 9,8,3\nlbz 10,0x1d(9)\ncmplwi 10,0\nbnelr\nslwi 9,3,2\nadd 9,8,9\nlwz 9,4(9)\ncmplwi 9,0\nbeqlr\n# Stream and extra sizes are big endian, with no alignment assumption.\nlbz 7,2(4)\nlbz 8,3(4)\nslwi 7,7,8\nor 7,7,8\nlbz 10,4(4)\nlbz 8,5(4)\nslwi 10,10,8\nor 10,10,8\nadd 8,7,10\naddi 9,5,-6\ncmplw 8,9\nbnelr\naddi 6,4,6\nlis 12,0x8047\nori 12,12,0x4620\n.Lrecord:\ncmplwi 7,0\nbeq .Lextra\nlbz 8,0(6)\ncmplwi 8,186\nbgelr\nslwi 8,8,2\nlwzx 8,12,8\naddi 7,7,-1\ncmplw 8,7\nbgtlr\nsubf 7,8,7\naddi 6,6,1\nadd 6,6,8\nb .Lrecord\n.Lextra:\nmr 7,10\nmflr 0\nbl .Lminend\n.short 0,0,0,1,1,1,0,0,1,0,0,1,8,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1,3,3,14,10,18,4,4,0,1,912,410,1,1,1,3,0,0,0,4,2,4,4,4,2,4,4,1,4,4,8,512,512,0,40,0,0,0,0,0,4,0,2,0,2,1,0,0,0,3,2,2,1,5,5,3,3,3,2,0,0,0,24,0,1,1,1,16,0,3,4,2,4,10,1,4,3,1,3,3,3,3,3,1,1,4,3,3,2,2,2,3,3,2,3\n.balign 4\n.Lminend:\nmflr 12\nmtlr 0\n.Lblock:\ncmplwi 7,0\nbeq .Lreceived\ncmplwi 7,6\nbltlr\nlbz 10,0(6)\ncmplwi 10,131\nbgelr\nlbz 9,5(6)\nsrwi 9,9,6\ncmplw 9,3\nbnelr\nlbz 8,1(6)\nlbz 9,2(6)\nslwi 9,9,8\nor 8,8,9\nlbz 9,3(6)\nandi. 9,9,0xc0\nslwi 9,9,10\nor 8,8,9\naddi 7,7,-6\ncmplw 8,7\nbgtlr\nslwi 11,10,1\nlhzx 9,12,11\ncmplw 8,9\nbltlr\n# Play sync has a four-bit record index and message type.\ncmplwi 10,0x41\nbne .Lnotplay\nlbz 9,6(6)\nandi. 9,9,0xf\ncmplwi 9,8\nbgelr\nlbz 9,8(6)\nsrwi 9,9,4\ncmplwi 9,4\nbgtlr\n.Lnotplay:\ncmplwi 10,0x58\nbne .Lnextblock\ncmplwi 8,1\nbnelr\nlbz 9,6(6)\nandi. 11,9,0x30\ncmplwi 11,0x30\nbeqlr\nandi. 9,9,0xf\ncmplwi 9,3\nbgelr\n.Lnextblock:\nsubf 7,8,7\naddi 6,6,6\nadd 6,6,8\nb .Lblock\n.Lreceived:"
+    },
+    {
+      "id": "staging-base",
+      "address": "0x800DC69C",
+      "original": "3C830001",
+      "body": "3C630004386338063C83000100000000",
+      "assembly": "addis 3,3,4\naddi 3,3,0x3806"
+    },
+    {
+      "id": "staging-heap-size",
+      "address": "0x800DCBA0",
+      "original": "3863FA68",
+      "body": "3C630004386338083863FA6800000000",
+      "assembly": "addis 3,3,4\naddi 3,3,0x3808"
+    },
+    {
+      "id": "queue-copy",
+      "address": "0x800D5920",
+      "original": "7CBDF214",
+      "body": "281E00034181007888DD0014280600004182006C7CDDF21488C6001D280600004082005C57C6103A7CDD321480C60004280600004182004880E1001481010018280700004182003828080006418000303D200001612968027C084840418100207D0903A6892700009926000038E7000138C600014200FFF048000018388000003D80800D618C59447D8903A64E8004207CBDF21400000000",
+      "assembly": "cmplwi 30,3\nbgt .Lskip\nlbz 6,0x14(29)\ncmplwi 6,0\nbeq .Lskip\nadd 6,29,30\nlbz 6,0x1d(6)\ncmplwi 6,0\nbne .Lskip\nslwi 6,30,2\nadd 6,29,6\nlwz 6,4(6)\ncmplwi 6,0\nbeq .Lskip\nlwz 7,0x14(1)\nlwz 8,0x18(1)\ncmplwi 7,0\nbeq .Lskip\ncmplwi 8,6\nblt .Lskip\nlis 9,1\nori 9,9,0x6802\ncmplw 8,9\nbgt .Lskip\nmtctr 8\n.Lcopy:\nlbz 9,0(7)\nstb 9,0(6)\naddi 7,7,1\naddi 6,6,1\nbdnz .Lcopy\nb .Lcopydone\n.Lskip:\nli 4,0\nlis 12,0x800d\nori 12,12,0x5944\nmtctr 12\nbctr\n.Lcopydone:"
+    },
+    {
+      "id": "mail-valid-short-circuit",
+      "address": "0x80117938",
+      "original": "88A3038A",
+      "body": "88A3038A280500204181001888A3038D280500134181000C386000014E800020386000004E80002088A3038A00000000",
+      "assembly": "lbz 5,0x38a(3)\ncmplwi 5,32\nbgt .Linvalid\nlbz 5,0x38d(3)\ncmplwi 5,19\nbgt .Linvalid\nli 3,1\nblr\n.Linvalid:\nli 3,0\nblr"
+    },
+    {
+      "id": "block-framing",
+      "address": "0x800D3BF8",
+      "original": "9421FFD0",
+      "body": "280300004D8200207C681B787C8923787C0802A64800010D000000000000000100010001000000000001000000000001000800000000000400000000000000000000000000000000000000000000000000000000000200020000000000000000000100030003000E000A001200040004000000010390019A0001000100010003000000000000000400020004000400040002000400040001000400040008020002000000002800000000000000000000000400000002000000020001000000000000000300020002000100050005000300030003000200000000000000180000000100010001001000000003000400020004000A00010004000300010003000300030003000300010001000400030003000200020002000300030002000300007D8802A67C0803A6280900004182009C280900064D80002088C80000280600834C8000208948000189680002556B402E7D4A5B7889680003716B00C0556B502A7D4A5B783929FFFA7C0A48404D81002054CB083C7D6C5A2E7C0A58404D8000202806001F4082000C280A30744D810020280600414082002489680006716B000F280B00084C80002089680008556BE13E280B00044D8100207D2A4850390800067D0852144BFFFF649421FFD000000000",
+      "assembly": "cmplwi 3,0\nbeqlr\nmr 8,3\nmr 9,4\nmflr 0\nbl .Ldispatchminend\n.short 0,0,0,1,1,1,0,0,1,0,0,1,8,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1,3,3,14,10,18,4,4,0,1,912,410,1,1,1,3,0,0,0,4,2,4,4,4,2,4,4,1,4,4,8,512,512,0,40,0,0,0,0,0,4,0,2,0,2,1,0,0,0,3,2,2,1,5,5,3,3,3,2,0,0,0,24,0,1,1,1,16,0,3,4,2,4,10,1,4,3,1,3,3,3,3,3,1,1,4,3,3,2,2,2,3,3,2,3\n.balign 4\n.Ldispatchminend:\nmflr 12\nmtlr 0\n1:\ncmplwi 9,0\nbeq 2f\ncmplwi 9,6\nbltlr\nlbz 6,0(8)\ncmplwi 6,131\nbgelr\nlbz 10,1(8)\nlbz 11,2(8)\nslwi 11,11,8\nor 10,10,11\nlbz 11,3(8)\nandi. 11,11,0xc0\nslwi 11,11,10\nor 10,10,11\naddi 9,9,-6\ncmplw 10,9\nbgtlr\nslwi 11,6,1\nlhzx 11,12,11\ncmplw 10,11\nbltlr\ncmplwi 6,0x1f\nbne 3f\ncmplwi 10,0x3074\nbgtlr\n3:\ncmplwi 6,0x41\nbne 4f\nlbz 11,6(8)\nandi. 11,11,0xf\ncmplwi 11,8\nbgelr\nlbz 11,8(8)\nsrwi 11,11,4\ncmplwi 11,4\nbgtlr\n4:\nsubf 9,10,9\naddi 8,8,6\nadd 8,8,10\nb 1b\n2:"
+    },
+    {
+      "id": "sync-unpack",
+      "address": "0x800DBF34",
+      "original": "9421FFE0",
+      "body": "280500004D820020280630724D8100207CA82B787CC93378394000002809000041820048280A00034080004089680000390800013929FFFF280B0000418200243D608047616B4C50554C103A7D6B602E7C0B48404D8100207D2B48507D085A14394A00014BFFFFB89421FFE000000000",
+      "assembly": "cmplwi 5,0\nbeqlr\ncmplwi 6,0x3072\nbgtlr\nmr 8,5\nmr 9,6\nli 10,0\n1:\ncmplwi 9,0\nbeq 4f\ncmplwi 10,3\nbge 4f\nlbz 11,0(8)\naddi 8,8,1\naddi 9,9,-1\ncmplwi 11,0\nbeq 3f\nlis 11,0x8047\nori 11,11,0x4c50\nslwi 12,10,2\nlwzx 11,11,12\ncmplw 11,9\nbgtlr\nsubf 9,11,9\nadd 8,8,11\n3:\naddi 10,10,1\nb 1b\n4:"
+    },
+    {
+      "id": "scene-close",
+      "address": "0x800D9BAC",
+      "original": "9421FFD0",
+      "body": "81030000812300042809000F4D810020280800004D820020280900044180008889480000280A00034C8000208968000189880002556B801E558C402E7D6B6378898800037D6B63783929FFFC7C0B48404D810020280A000040820010280B00014D81002048000030280A000140820010280B00014D8100204800001C280A000240820010280B00014D810020480000084E8000207D2B4850390800047D085A144BFFFF789421FFD06000000000000000",
+      "assembly": "lwz 8,0(3)\nlwz 9,4(3)\ncmplwi 9,15\nbgtlr\ncmplwi 8,0\nbeqlr\n1:\ncmplwi 9,4\nblt 4f\nlbz 10,0(8)\ncmplwi 10,3\nbgelr\nlbz 11,1(8)\nlbz 12,2(8)\nslwi 11,11,16\nslwi 12,12,8\nor 11,11,12\nlbz 12,3(8)\nor 11,11,12\naddi 9,9,-4\ncmplw 11,9\nbgtlr\ncmplwi 10,0\nbne .Lnext0\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext0:\ncmplwi 10,1\nbne .Lnext1\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext1:\ncmplwi 10,2\nbne .Lnext2\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext2:\nblr\n3:\nsubf 9,11,9\naddi 8,8,4\nadd 8,8,11\nb 1b\n4:"
+    },
+    {
+      "id": "scene-open",
+      "address": "0x800D9E74",
+      "original": "9421FFD0",
+      "body": "8103000081230004280900154D810020280800004D82002028090004418000B089480000280A00054C8000208968000189880002556B801E558C402E7D6B6378898800037D6B63783929FFFC7C0B48404D810020280A000040820010280B00014D81002048000058280A000140820010280B00004D81002048000044280A000240820010280B00004D81002048000030280A000340820010280B00004D8100204800001C280A000440820010280B00004D810020480000084E8000207D2B4850390800047D085A144BFFFF509421FFD06000000000000000",
+      "assembly": "lwz 8,0(3)\nlwz 9,4(3)\ncmplwi 9,21\nbgtlr\ncmplwi 8,0\nbeqlr\n1:\ncmplwi 9,4\nblt 4f\nlbz 10,0(8)\ncmplwi 10,5\nbgelr\nlbz 11,1(8)\nlbz 12,2(8)\nslwi 11,11,16\nslwi 12,12,8\nor 11,11,12\nlbz 12,3(8)\nor 11,11,12\naddi 9,9,-4\ncmplw 11,9\nbgtlr\ncmplwi 10,0\nbne .Lnext0\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext0:\ncmplwi 10,1\nbne .Lnext1\ncmplwi 11,0\nbgtlr\nb 3f\n.Lnext1:\ncmplwi 10,2\nbne .Lnext2\ncmplwi 11,0\nbgtlr\nb 3f\n.Lnext2:\ncmplwi 10,3\nbne .Lnext3\ncmplwi 11,0\nbgtlr\nb 3f\n.Lnext3:\ncmplwi 10,4\nbne .Lnext4\ncmplwi 11,0\nbgtlr\nb 3f\n.Lnext4:\nblr\n3:\nsubf 9,11,9\naddi 8,8,4\nadd 8,8,11\nb 1b\n4:"
+    },
+    {
+      "id": "scene-leave",
+      "address": "0x800DA0F8",
+      "original": "9421FFD0",
+      "body": "8103000081230004280900054D810020280800004D820020280900044180006089480000280A00014C8000208968000189880002556B801E558C402E7D6B6378898800037D6B63783929FFFC7C0B48404D810020280A000040820010280B00014D810020480000084E8000207D2B4850390800047D085A144BFFFFA09421FFD06000000000000000",
+      "assembly": "lwz 8,0(3)\nlwz 9,4(3)\ncmplwi 9,5\nbgtlr\ncmplwi 8,0\nbeqlr\n1:\ncmplwi 9,4\nblt 4f\nlbz 10,0(8)\ncmplwi 10,1\nbgelr\nlbz 11,1(8)\nlbz 12,2(8)\nslwi 11,11,16\nslwi 12,12,8\nor 11,11,12\nlbz 12,3(8)\nor 11,11,12\naddi 9,9,-4\ncmplw 11,9\nbgtlr\ncmplwi 10,0\nbne .Lnext0\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext0:\nblr\n3:\nsubf 9,11,9\naddi 8,8,4\nadd 8,8,11\nb 1b\n4:"
+    },
+    {
+      "id": "scene-enter",
+      "address": "0x800DA394",
+      "original": "9421FFD0",
+      "body": "8103000081230004280900054D810020280800004D820020280900044180006089480000280A00014C8000208968000189880002556B801E558C402E7D6B6378898800037D6B63783929FFFC7C0B48404D810020280A000040820010280B00014D810020480000084E8000207D2B4850390800047D085A144BFFFFA09421FFD06000000000000000",
+      "assembly": "lwz 8,0(3)\nlwz 9,4(3)\ncmplwi 9,5\nbgtlr\ncmplwi 8,0\nbeqlr\n1:\ncmplwi 9,4\nblt 4f\nlbz 10,0(8)\ncmplwi 10,1\nbgelr\nlbz 11,1(8)\nlbz 12,2(8)\nslwi 11,11,16\nslwi 12,12,8\nor 11,11,12\nlbz 12,3(8)\nor 11,11,12\naddi 9,9,-4\ncmplw 11,9\nbgtlr\ncmplwi 10,0\nbne .Lnext0\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext0:\nblr\n3:\nsubf 9,11,9\naddi 8,8,4\nadd 8,8,11\nb 1b\n4:"
+    },
+    {
+      "id": "scene-handover",
+      "address": "0x800DA650",
+      "original": "9421FFD0",
+      "body": "81030000812300042809000A4D810020280800004D820020280900044180007489480000280A00024C8000208968000189880002556B801E558C402E7D6B6378898800037D6B63783929FFFC7C0B48404D810020280A000040820010280B00014D8100204800001C280A000140820010280B00014C820020480000084E8000207D2B4850390800047D085A144BFFFF8C9421FFD000000000",
+      "assembly": "lwz 8,0(3)\nlwz 9,4(3)\ncmplwi 9,10\nbgtlr\ncmplwi 8,0\nbeqlr\n1:\ncmplwi 9,4\nblt 4f\nlbz 10,0(8)\ncmplwi 10,2\nbgelr\nlbz 11,1(8)\nlbz 12,2(8)\nslwi 11,11,16\nslwi 12,12,8\nor 11,11,12\nlbz 12,3(8)\nor 11,11,12\naddi 9,9,-4\ncmplw 11,9\nbgtlr\ncmplwi 10,0\nbne .Lnext0\ncmplwi 11,1\nbgtlr\nb 3f\n.Lnext0:\ncmplwi 10,1\nbne .Lnext1\ncmplwi 11,1\nbnelr\nb 3f\n.Lnext1:\nblr\n3:\nsubf 9,11,9\naddi 8,8,4\nadd 8,8,11\nb 1b\n4:"
+    },
+    {
+      "id": "block-payload-11",
+      "address": "0x800DEEB0",
+      "original": "9421FFE0",
+      "body": "2805000F4D810020280500004182000C280400004D8200209421FFE000000000",
+      "assembly": "cmplwi 5,15\nbgtlr\ncmplwi 5,0\nbeq 1f\ncmplwi 4,0\nbeqlr\n1:"
+    },
+    {
+      "id": "block-payload-13",
+      "address": "0x800DEFC4",
+      "original": "9421FFF0",
+      "body": "280500154D810020280500004182000C280400004D8200209421FFF000000000",
+      "assembly": "cmplwi 5,21\nbgtlr\ncmplwi 5,0\nbeq 1f\ncmplwi 4,0\nbeqlr\n1:"
+    },
+    {
+      "id": "block-payload-16",
+      "address": "0x800DF084",
+      "original": "9421FFE0",
+      "body": "280500054D810020280500004182000C280400004D8200209421FFE000000000",
+      "assembly": "cmplwi 5,5\nbgtlr\ncmplwi 5,0\nbeq 1f\ncmplwi 4,0\nbeqlr\n1:"
+    },
+    {
+      "id": "block-payload-18",
+      "address": "0x800DF12C",
+      "original": "9421FFF0",
+      "body": "280500054D810020280500004182000C280400004D8200209421FFF000000000",
+      "assembly": "cmplwi 5,5\nbgtlr\ncmplwi 5,0\nbeq 1f\ncmplwi 4,0\nbeqlr\n1:"
+    },
+    {
+      "id": "block-payload-1b",
+      "address": "0x800DF210",
+      "original": "9421FFE0",
+      "body": "2805000A4D810020280500004182000C280400004D8200209421FFE000000000",
+      "assembly": "cmplwi 5,10\nbgtlr\ncmplwi 5,0\nbeq 1f\ncmplwi 4,0\nbeqlr\n1:"
+    },
+    {
+      "id": "block-payload-1e",
+      "address": "0x800DF310",
+      "original": "9421FFF0",
+      "body": "280500024D800020280500024D810020280500004182000C280400004D8200209421FFF000000000",
+      "assembly": "cmplwi 5,2\nbltlr\ncmplwi 5,2\nbgtlr\ncmplwi 5,0\nbeq 1f\ncmplwi 4,0\nbeqlr\n1:"
+    }
+  ],
+  "legacy_patches": [
+    "ds-save-second-copy",
+    "halloween-shirt-check",
+    "notice-add-min-size"
+  ]
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wiidisc version="1">
+  <id game="RUUE" developer="01" version="0" />
+  <options>
+    <section name="Network security">
+      <option name="ACCF security patches" default="0">
+        <choice name="Enabled">
+          <patch id="direct-item-mask-size" />
+          <patch id="direct-player-reply-min-size" />
+          <patch id="ds-save-second-copy" />
+          <patch id="halloween-shirt-check" />
+          <patch id="notice-add-min-size" />
+          <patch id="sync-buffer-min-size" />
+        </choice>
+      </option>
+    </section>
+  </options>
+  <patch id="direct-item-mask-size">
+    <memory offset="0x800DE528" value="93E1000C28050020408200204BFFDC15" original="93E1000C7C9F23784BFFDC197FE4FB78" />
+  </patch>
+  <patch id="direct-player-reply-min-size">
+    <memory offset="0x800DE7C8" value="280586C9418000B0" original="4BFFD8F54BFF6A05" />
+  </patch>
+  <patch id="ds-save-second-copy">
+    <memory offset="0x80085D80" value="7FA3EB78" original="7FC3F378" />
+    <memory offset="0x80085DA4" value="7FA3EB78" original="7FC3F378" />
+  </patch>
+  <patch id="halloween-shirt-check">
+    <memory offset="0x8004489C" value="A01F0000" original="A01C0000" />
+  </patch>
+  <patch id="notice-add-min-size">
+    <memory offset="0x800ECCCC" value="2805019A418000247FE4FB78" original="4802DFE97FE4FB7838610008" />
+  </patch>
+  <patch id="sync-buffer-min-size">
+    <memory offset="0x800DF394" value="2805000293E1001C7CBF2B7893C100187C9E237841800028" original="3861000893E1001C7CBF2B7893C100187C9E23784BFF5B25" />
+  </patch>
+</wiidisc>
